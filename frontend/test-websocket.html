@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Krikbuzz Live</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #123456;
+        }
+
+        #status {
+            padding: 12px;
+            background: #fff;
+            border-radius: 8px;
+        }
+
+        .ball {
+            background: white;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🏏 Krikbuzz Live</h1>
+
+    <h2 id="status">Connecting...</h2>
+
+    <h3>Live Ball Updates</h3>
+
+    <div id="balls"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.8.1/dist/socket.io.min.js"></script>
+
+    <script>
+
+        const status = document.getElementById("status");
+
+        if (typeof io === "undefined") {
+
+            status.innerText = "Socket.IO library failed to load.";
+
+        } else {
+
+            const socket = io("http://127.0.0.1:5000", {
+                query: {
+                    matchId: "demo",
+                    since: "0"
+                },
+                reconnection: true,
+                reconnectionAttempts: 10,
+                reconnectionDelay: 2000
+            });
+
+            socket.on("connect", function() {
+
+                status.innerText =
+                    "Connected successfully! 🟢";
+
+            });
+
+            socket.on("ball", function(data) {
+
+                const div = document.createElement("div");
+
+                div.className = "ball";
+
+                div.innerHTML =
+                    "<b>Delivery:</b> " + data.seq +
+                    "<br><b>Runs:</b> " + data.runs +
+                    "<br><b>Wicket:</b> " + data.is_wicket +
+                    "<br><b>Commentary:</b> " + data.commentary;
+
+                document.getElementById("balls").prepend(div);
+
+            });
+
+            socket.on("connect_error", function(error) {
+
+                status.innerText =
+                    "Connection Error: " + error.message;
+
+            });
+
+            socket.on("disconnect", function() {
+
+                status.innerText = "Disconnected. Reconnecting...";
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

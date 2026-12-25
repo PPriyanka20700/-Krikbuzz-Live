@@ -1,0 +1,145 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f8;
+    color: #222;
+}
+
+.header {
+    background: #102b46;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    font-size: 25px;
+}
+
+#connectionStatus {
+    background: #e5f8ec;
+    color: #16803c;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.match-card {
+    background: linear-gradient(135deg, #102b46, #176b55);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.live-label {
+    background: #e63946;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.match-card h2 {
+    margin: 25px 0;
+    font-size: 25px;
+}
+
+.score h1 {
+    font-size: 55px;
+    margin: 12px 0;
+}
+
+.score p {
+    margin: 8px;
+    font-size: 17px;
+}
+
+.match-status {
+    margin-top: 20px;
+    color: #d9f7e6;
+}
+
+.recent-section,
+.commentary-section {
+    background: white;
+    margin-top: 22px;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.recent-section h2,
+.commentary-section h2 {
+    margin-bottom: 18px;
+    color: #102b46;
+}
+
+.recent-balls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ball-circle {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e7edf4;
+    font-weight: bold;
+}
+
+.ball-circle.boundary {
+    background: #d8f5e5;
+    color: #08783c;
+}
+
+.ball-circle.wicket {
+    background: #ffe0e0;
+    color: #c62828;
+}
+
+.commentary-item {
+    border-bottom: 1px solid #eee;
+    padding: 13px 0;
+    line-height: 1.5;
+}
+
+.commentary-item:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 15px;
+    }
+
+    .container {
+        margin: 12px auto;
+    }
+
+    .match-card {
+        padding: 22px 12px;
+    }
+
+    .score h1 {
+        font-size: 42px;
+    }
+}

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Krikbuzz Live</title>
+
+    <link rel="stylesheet" href="/frontend/css/app.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.8.1/dist/socket.io.min.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+        🏏 Krikbuzz
+        <span>LIVE</span>
+    </div>
+
+    <div class="top-actions">
+        <span id="connectionStatus" class="pill">Connecting</span>
+
+        <span id="userLabel">Guest</span>
+
+        <button id="logoutBtn" class="ghost hidden">
+            Logout
+        </button>
+    </div>
+
+</header>
+
+
+<main class="layout">
+
+    <!-- AUTHENTICATION -->
+
+    <section id="authPanel" class="auth-card">
+
+        <div class="auth-intro">
+
+            <p class="eyebrow">CRICKET • COMMUNITY • AI</p>
+
+            <h1>
+                Every ball.<br>
+                <em>Every moment.</em>
+            </h1>
+
+            <p>
+                Follow the live match, make over predictions
+                and discuss the game.
+            </p>
+
+        </div>
+
+
+        <div class="auth-forms">
+
+            <div class="tabs">
+
+                <button class="tab active" data-tab="login">
+                    Login
+                </button>
+
+                <button class="tab" data-tab="signup">
+                    Create account
+                </button>
+
+            </div>
+
+
+            <!-- LOGIN -->
+
+            <form id="loginForm">
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    required
+                >
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    required
+                >
+
+                <button class="primary full">
+                    Login
+                </button>
+
+            </form>
+
+
+            <!-- SIGNUP -->
+
+            <form id="signupForm" class="hidden">
+
+                <label>Name</label>
+
+                <input
+                    id="signupName"
+                    required
+                >
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="signupEmail"
+                    required
+                >
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    id="signupPassword"
+                    minlength="8"
+                    required
+                >
+
+                <button class="primary full">
+                    Create account
+                </button>
+
+            </form>
+
+            <p id="authMessage" class="message"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <section id="appPanel" class="hidden">
+
+
+        <!-- ADMIN PANEL -->
+
+        <section id="adminPanel" class="panel hidden">
+
+            <div class="panel-title">
+
+                <h2>Admin – Start New Match</h2>
+
+                <span class="ai-tag">ADMIN</span>
+
+            </div>
+
+            <form id="newMatchForm">
+
+                <label for="newTeam1">
+                    Team 1
+                </label>
+
+                <input
+                    type="text"
+                    id="newTeam1"
+                    placeholder="Enter first team"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="newTeam2">
+                    Team 2
+                </label>
+
+                <input
+                    type="text"
+                    id="newTeam2"
+                    placeholder="Enter second team"
+                    maxlength="100"
+                    required
+                >
+
+                <button type="submit" class="primary">
+                    Start New Match
+                </button>
+
+            </form>
+
+            <p id="adminMatchMessage" class="message"></p>
+
+        </section>
+
+
+        <!-- MATCH HEADER -->
+
+        <div class="match-head">
+
+            <div>
+
+                <p class="eyebrow">
+                    LIVE MATCH CENTRE
+                </p>
+
+                <h1 id="matchTitle">
+                    India vs Australia
+                </h1>
+
+                <p id="matchStatus">
+                    Match in progress
+                </p>
+
+            </div>
+
+
+            <!-- DYNAMIC MATCH STATUS -->
+
+            <div class="live-tag" id="liveTag">
+
+                <i></i>
+
+                <span id="liveTagText">
+                    LIVE
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- SCOREBOARD -->
+
+        <div class="score-grid">
+
+
+            <article class="score-card">
+
+                <p id="teamName">India</p>
+
+                <div class="big-score" id="score">
+                    0/0
+                </div>
+
+                <div class="score-meta">
+
+                    <span>
+                        Overs
+                        <b id="overs">0.0</b>
+                    </span>
+
+                    <span>
+                        Run rate
+                        <b id="runRate">0.00</b>
+                    </span>
+
+                </div>
+
+            </article>
+
+
+            <!-- RECENT BALLS -->
+
+            <article class="mini-card">
+
+                <p>Current over</p>
+
+                <div id="recentBalls" class="recent-balls">
+
+                    <span class="muted">
+                        Waiting for balls…
+                    </span>
+
+                </div>
+
+                <small>Last deliveries</small>
+
+            </article>
+
+        </div>
+
+
+        <!-- MAIN CONTENT -->
+
+        <div class="columns">
+
+
+            <div class="main-column">
+
+
+                <!-- BALL BY BALL -->
+
+                <section class="panel">
+
+                    <div class="panel-title">
+
+                        <h2>Ball-by-ball</h2>
+
+                        <span class="muted">
+                            Latest first
+                        </span>
+
+                    </div>
+
+                    <div id="commentary" class="commentary">
+
+                        <p class="muted">
+                            Loading match data…
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PREDICTIONS -->
+
+                <section class="panel">
+
+                    <div class="panel-title">
+
+                        <h2>Over prediction</h2>
+
+                        <span
+                            id="predictionState"
+                            class="muted"
+                        >
+                            Checking window…
+                        </span>
+
+                    </div>
+
+                    <p id="predictionHelp" class="muted">
+                        Choose how many runs you think the team
+                        will score in the open over.
+                    </p>
+
+
+                    <div
+                        id="predictionButtons"
+                        class="prediction-buttons"
+                    >
+
+                        <button data-bucket="0-5">
+                            0–5
+                        </button>
+
+                        <button data-bucket="6-10">
+                            6–10
+                        </button>
+
+                        <button data-bucket="11+">
+                            11+
+                        </button>
+
+                    </div>
+
+                    <p
+                        id="predictionMessage"
+                        class="message"
+                    ></p>
+
+                </section>
+
+
+                <!-- ASK THE MATCH -->
+
+                <section class="panel">
+
+                    <div class="panel-title">
+
+                        <h2>Ask the match</h2>
+
+                        <span class="ai-tag">
+                            AI ASSISTANT
+                        </span>
+
+                    </div>
+
+
+                    <form id="askForm" class="inline-form">
+
+                        <input
+                            id="askQuestion"
+                            maxlength="500"
+                            placeholder="Ask about the current score…"
+                            required
+                        >
+
+                        <button class="primary">
+                            Ask
+                        </button>
+
+                    </form>
+
+
+                    <div id="askAnswer" class="answer">
+
+                        Answers are based on stored match
+                        information.
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+
+            <!-- SIDEBAR -->
+
+            <aside class="side-column">
+
+
+                <!-- LEADERBOARD -->
+
+                <section class="panel">
+
+                    <div class="panel-title">
+
+                        <h2>Leaderboard</h2>
+
+                        <button
+                            id="refreshLeaderboard"
+                            class="text-button"
+                        >
+                            Refresh
+                        </button>
+
+                    </div>
+
+                    <ol id="leaderboard" class="leaderboard">
+
+                        <li class="muted">
+                            No predictions yet.
+                        </li>
+
+                    </ol>
+
+                </section>
+
+
+                <!-- FAN CHAT -->
+
+                <section class="panel">
+
+                    <div class="panel-title">
+
+                        <h2>Fan chat</h2>
+
+                        <span class="muted">
+                            Be respectful
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        id="chatMessages"
+                        class="chat-messages"
+                    ></div>
+
+
+                    <form
+                        id="chatForm"
+                        class="chat-form"
+                    >
+
+                        <input
+                            id="chatText"
+                            maxlength="500"
+                            placeholder="Write a message…"
+                            required
+                        >
+
+                        <button class="primary">
+                            Send
+                        </button>
+
+                    </form>
+
+                    <p
+                        id="chatMessage"
+                        class="message"
+                    ></p>
+
+                </section>
+
+
+            </aside>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    Krikbuzz Live · Demo match data is simulated
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="/frontend/js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krikbuzz Live - Cricket Dashboard</title>
+
+    <link rel="stylesheet" href="css/live-dashboard.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.8.1/dist/socket.io.min.js"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>🏏 Krikbuzz Live</h1>
+        <span id="connectionStatus">Connecting...</span>
+    </header>
+
+    <main class="container">
+
+        <section class="match-card">
+
+            <span class="live-label">● LIVE MATCH</span>
+
+            <h2 id="matchTitle">India vs Australia</h2>
+
+            <div class="score">
+                <span id="teamName">India</span>
+                <h1 id="score">0/0</h1>
+                <p>Overs: <span id="overs">0.0</span></p>
+                <p>Run Rate: <span id="runRate">0.00</span></p>
+            </div>
+
+            <p class="match-status" id="matchStatus">Match in progress</p>
+
+        </section>
+
+        <section class="recent-section">
+
+            <h2>Recent Deliveries</h2>
+
+            <div id="recentBalls" class="recent-balls">
+                Waiting for deliveries...
+            </div>
+
+        </section>
+
+        <section class="commentary-section">
+
+            <h2>Ball-by-Ball Commentary</h2>
+
+            <div id="commentary">
+                Loading match information...
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/live-dashboard.js"></script>
+
+</body>
+</html>
